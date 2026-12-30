@@ -122,8 +122,12 @@ namespace com.insanitydesign.MarkdownViewerPlusPlus
             //Get some global references to the editor and Notepad++ engines
             this.Editor = new ScintillaGateway(PluginBase.GetCurrentScintilla());
             this.Notepad = new NotepadPPGateway();
-            //Init the actual renderer
-            this.renderer = new MarkdownViewerRenderer(this);
+            //Do not create the renderer here: this constructor runs from static
+            //initialization before setInfo populates PluginBase.nppData, so the
+            //dock registration in AbstractRenderer.Init would send
+            //NPPM_DMMREGASDCKDLG to a null Notepad++ handle and never register.
+            //The renderer is created in CommandMenuInit instead, which setInfo
+            //calls after nppData is set.
         }
 
         /// <summary>
@@ -132,6 +136,11 @@ namespace com.insanitydesign.MarkdownViewerPlusPlus
         /// <param name="notification"></param>
         public void OnNotification(ScNotification notification)
         {
+            //Notifications can arrive before CommandMenuInit creates the renderer
+            if (this.renderer == null)
+            {
+                return;
+            }
             //Listen to any UI update to get informed about all file changes, chars added/removed etc.
             if (this.renderer.Visible)
             {
@@ -223,6 +232,15 @@ The current file is <i>'{this.FileInfo.FileName}'</i>.
         public void CommandMenuInit()
         {
             this.configuration = new MarkdownViewerConfiguration();
+
+            //Init the actual renderer here: CommandMenuInit is called by setInfo
+            //after PluginBase.nppData is set, so AbstractRenderer.Init registers
+            //the dockable dialog with a valid Notepad++ handle. Create only once
+            //in case CommandMenuInit is called again.
+            if (this.renderer == null)
+            {
+                this.renderer = new MarkdownViewerRenderer(this);
+            }
 
             //Register our commands
             PluginBase.SetCommand(this.commandId, Main.PluginName, MarkdownViewerCommand, new ShortcutKey(true, false, true, System.Windows.Forms.Keys.M));
