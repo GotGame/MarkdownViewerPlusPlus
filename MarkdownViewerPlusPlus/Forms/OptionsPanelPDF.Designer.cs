@@ -52,7 +52,6 @@
             // 
             // grpPDFExport
             // 
-            this.grpPDFExport.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.grpPDFExport.Controls.Add(this.chkOpenPDFExport);
             this.grpPDFExport.Controls.Add(this.numMarginLeft);
             this.grpPDFExport.Controls.Add(this.numMarginRight);
@@ -218,7 +217,6 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.Controls.Add(this.grpPDFExport);
             this.Name = "OptionsPanelPDF";
             this.Size = new System.Drawing.Size(1255, 709);

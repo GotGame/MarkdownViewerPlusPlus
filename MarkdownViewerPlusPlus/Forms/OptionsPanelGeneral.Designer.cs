@@ -66,7 +66,6 @@
             // 
             // grpBoxFiles
             // 
-            this.grpBoxFiles.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.grpBoxFiles.Controls.Add(this.lblFileExtensions);
             this.grpBoxFiles.Controls.Add(this.chkBoxNewFiles);
             this.grpBoxFiles.Controls.Add(this.txtFileExtensions);
@@ -91,7 +90,6 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.Controls.Add(this.grpBoxFiles);
             this.Name = "OptionsPanelGeneral";
             this.Size = new System.Drawing.Size(1255, 626);

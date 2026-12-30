@@ -47,7 +47,7 @@
             // btnOptionsSave
             // 
             this.btnOptionsSave.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnOptionsSave.Location = new System.Drawing.Point(455, 312);
+            this.btnOptionsSave.Location = new System.Drawing.Point(619, 451);
             this.btnOptionsSave.Name = "btnOptionsSave";
             this.btnOptionsSave.Size = new System.Drawing.Size(75, 23);
             this.btnOptionsSave.TabIndex = 0;
@@ -60,7 +60,7 @@
             this.btnOptionsCancel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.btnOptionsCancel.CausesValidation = false;
             this.btnOptionsCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.btnOptionsCancel.Location = new System.Drawing.Point(374, 312);
+            this.btnOptionsCancel.Location = new System.Drawing.Point(538, 451);
             this.btnOptionsCancel.Name = "btnOptionsCancel";
             this.btnOptionsCancel.Size = new System.Drawing.Size(75, 23);
             this.btnOptionsCancel.TabIndex = 1;
@@ -80,8 +80,8 @@
             // splitOptions.Panel1
             // 
             this.splitOptions.Panel1.Controls.Add(this.treeOptions);
-            this.splitOptions.Size = new System.Drawing.Size(530, 306);
-            this.splitOptions.SplitterDistance = 135;
+            this.splitOptions.Size = new System.Drawing.Size(700, 445);
+            this.splitOptions.SplitterDistance = 160;
             this.splitOptions.TabIndex = 2;
             // 
             // treeOptions
@@ -112,7 +112,7 @@
             treeNode2,
             treeNode3});
             this.treeOptions.SelectedImageIndex = 0;
-            this.treeOptions.Size = new System.Drawing.Size(135, 306);
+            this.treeOptions.Size = new System.Drawing.Size(160, 445);
             this.treeOptions.TabIndex = 0;
             // 
             // imgOptions
@@ -128,11 +128,15 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.CancelButton = this.btnOptionsCancel;
-            this.ClientSize = new System.Drawing.Size(534, 341);
+            this.ClientSize = new System.Drawing.Size(700, 480);
             this.Controls.Add(this.splitOptions);
             this.Controls.Add(this.btnOptionsCancel);
             this.Controls.Add(this.btnOptionsSave);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            // Resizable (was FixedDialog at 534x341): the HTML Custom CSS box
+            // was cramped and, at high DPI, overlapped its neighbouring
+            // labels. A larger default size plus resizing lets the fill
+            // layout in OptionsPanelHTML give the CSS box real height.
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Sizable;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.MinimumSize = new System.Drawing.Size(550, 380);

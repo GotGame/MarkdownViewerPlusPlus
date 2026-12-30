@@ -17,8 +17,10 @@ namespace com.insanitydesign.MarkdownViewerPlusPlus.Forms
         /// </summary>
         public AbstractOptionsPanel()
         {
-            //
-            this.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            // Fill the split-container panel. (No Anchor: anchoring to
+            // Bottom|Right contradicted Dock=Fill and, with the panels'
+            // oversized design-time size, could offset/clip content at
+            // high DPI instead of resizing with the dialog.)
             this.Dock = DockStyle.Fill;
             //
             InitializeComponent();
